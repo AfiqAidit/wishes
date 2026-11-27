@@ -28,12 +28,13 @@ window.WISH = {
   greeting: "Dear Dang Aina & Afiq Hazwan,",
   lines: [
     "Congratulations on your wedding. I'm so happy for you both.",
-    "May Allah bless your marriage and fill your home with sakinah, mawaddah and rahmah.",
-    "May you be patient with each other, laugh often, and stay happy together always.",
+    "28/11/2026 marks a new chapter in your lives together. As husband and wife, you will face many challenges and trials — but with Allah's help, you will overcome them together.",
+    "May Allah bless your marriage and fill your home with sakinah, mawaddah, and rahmah. Remember to be respectful and patient with each other.",
+    "May you laugh often, stay happy together always, and reunite one day in Jannah.",
   ],
   doa: "Barakallahu lakuma, wa baraka 'alaikuma, wa jama'a bainakuma fi khair.",
-  closing: "Happy wedding day!",
+  closing: "Happy wedding day! 💖",
   signoff: "Sincerely, ",
   me: "Afiq Aidit",
-  again: "Watch again",
+  again: "Watch again 🎥",
 };
