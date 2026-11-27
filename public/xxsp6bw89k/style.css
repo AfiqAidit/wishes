@@ -27,6 +27,24 @@ body {
 button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
+.sound {
+  position: fixed;
+  z-index: 3;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 12px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--leaf-deep);
+  border: 1.5px solid var(--gold);
+  color: var(--cream);
+}
+.sound svg { width: 24px; height: 24px; }
+.sound .on, .sound[aria-pressed="true"] .off { display: none; }
+.sound[aria-pressed="true"] .on { display: inline; }
+
 /* ---------- opening screen ---------- */
 
 .cover {

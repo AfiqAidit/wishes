@@ -97,6 +97,28 @@
     (burst ? document.body : $("petals")).append(p);
   }
 
+  /* ---------- music ---------- */
+
+  const song = $("song");
+  const sound = $("sound");
+  let wanted = true; // false once the visitor turns the music off
+  if (W.music) song.src = W.music;
+
+  // phones only allow sound to start from a tap, so this runs on "Open"
+  const play = () => { if (W.music && wanted) song.play().catch(() => {}); };
+  song.addEventListener("play", () => { sound.hidden = false; sound.setAttribute("aria-pressed", "true"); });
+  song.addEventListener("pause", () => sound.setAttribute("aria-pressed", "false"));
+  sound.addEventListener("click", () => {
+    wanted = song.paused;
+    if (wanted) play();
+    else song.pause();
+  });
+  // stay quiet while the page is in the background
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) song.pause();
+    else if (!sound.hidden) play();
+  });
+
   /* ---------- open / watch again ---------- */
 
   function show(wishOpen) {
@@ -110,6 +132,7 @@
   }
 
   $("open").addEventListener("click", () => {
+    play();
     if (calm) return show(true);
     $("open").disabled = true;
     for (let i = 0; i < 36; i++) petal(true);

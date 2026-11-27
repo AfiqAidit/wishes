@@ -19,6 +19,9 @@ window.WISH = {
    */
   openingImage: "welcome.gif",
 
+  // The song file in this same folder. It starts on "Open" and repeats. Use "" for no music.
+  music: "music.mp3",
+
   welcome: "A little wish for",
   open: "Open",
 
@@ -30,7 +33,7 @@ window.WISH = {
   ],
   doa: "Barakallahu lakuma, wa baraka 'alaikuma, wa jama'a bainakuma fi khair.",
   closing: "Happy wedding day!",
-  signoff: "Sincerely, your best friend",
-  me: "Aidit",
+  signoff: "Sincerely, ",
+  me: "Afiq Aidit",
   again: "Watch again",
 };
