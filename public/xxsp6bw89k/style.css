@@ -1,0 +1,199 @@
+:root {
+  --leaf: #1f4437;
+  --leaf-deep: #163229;
+  --cream: #fbf3e4;
+  --ink: #33231d;
+  --gold: #d9ab52;
+  --rose: #a9324a;
+  --serif: "Young Serif", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { background: var(--leaf); }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: "Alegreya Sans", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--cream);
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- opening screen ---------- */
+
+.cover {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.cover.leaving { opacity: 0; transform: scale(1.06); }
+
+.art { width: 100%; display: flex; justify-content: center; }
+.art > * { width: min(100%, 400px); height: auto; max-height: 52svh; }
+/* your picture sits inside an arch, like the drawing did */
+.art > img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(220px, calc(100svh - 360px), 440px);
+  max-height: none;
+  aspect-ratio: 335 / 420; /* trims the empty space under the couple */
+  object-fit: cover;
+  object-position: top;
+  background: #fbf3e4;
+  border: 4px solid var(--gold);
+  border-radius: 999px 999px 18px 18px;
+  animation: grow .8s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.intro { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 400px; }
+.welcome { font-style: italic; font-size: 19px; color: #f4cdbd; }
+h1 { font-family: var(--serif); font-weight: 400; line-height: 1.25; margin-top: 4px; }
+h1 span { display: block; }
+h1 .name { font-size: clamp(23px, 7vw, 30px); }
+h1 .parent { font-family: "Alegreya Sans", system-ui, sans-serif; font-size: 16px; color: #f4cdbd; }
+h1 .amp { font-size: 20px; color: var(--gold); margin: 2px 0; }
+.date { font-size: 15px; font-weight: 500; letter-spacing: .08em; color: var(--gold); min-height: 1.5em; margin-top: 4px; }
+
+.open {
+  margin-top: 16px;
+  min-width: 190px;
+  min-height: 56px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--leaf-deep);
+  font-family: var(--serif);
+  font-size: 21px;
+  box-shadow: 0 5px 0 #9c752c;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.open:active { transform: translateY(4px); box-shadow: 0 1px 0 #9c752c; }
+
+/* ---------- the wish ---------- */
+
+.wish {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(52px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.art-small > svg { max-height: 230px; }
+.art-small > img { height: 250px; }
+
+.card {
+  position: relative;
+  z-index: 1;
+  margin-top: -6px;
+  background: var(--cream);
+  color: var(--ink);
+  text-align: left;
+  padding: 30px 24px 28px;
+  border-radius: 150px 150px 14px 14px / 44px 44px 14px 14px;
+  box-shadow: 0 0 0 5px var(--leaf), 0 0 0 7px var(--gold), 0 24px 40px rgb(0 0 0 / .25);
+  animation: rise .7s cubic-bezier(.2, .8, .2, 1) both;
+}
+.card:focus { outline: none; }
+.card h2 { text-wrap: balance; font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.35; text-align: center; color: var(--leaf); }
+.card p { margin-top: 14px; }
+.card h2, .card p { animation: rise .6s ease both; animation-delay: calc(.3s + var(--i, 0) * .28s); }
+.doa { font-style: italic; text-align: center; color: var(--leaf); border-block: 1px solid rgb(217 171 82 / .7); padding: 12px 0; }
+.closing { font-family: var(--serif); font-size: 22px; text-align: center; color: var(--rose); }
+.sign { text-align: right; }
+.sign strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; }
+.wish > .date { margin-top: 26px; }
+.again { margin-top: 6px; min-height: 44px; padding: 0 16px; text-decoration: underline; text-underline-offset: 4px; font-size: 16px; }
+
+/* ---------- motion in the drawing ---------- */
+
+.arch, .bloom, .manggar, .eyes, .wave, .bouquet, .heart { transform-box: fill-box; }
+.arch { transform-origin: 50% 100%; animation: grow .8s cubic-bezier(.2, .8, .2, 1) both; }
+.bloom { transform-origin: center; animation: pop .5s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: calc(.5s + var(--i) * .09s); }
+.manggar { transform-origin: 50% 100%; animation: sway 4.5s ease-in-out infinite alternate; }
+.manggar.late { animation-delay: -2.2s; }
+.walk-left { animation: from-left 1.5s .6s ease-out both; }
+.walk-right { animation: from-right 1.5s .6s ease-out both; }
+.bob { animation: bob 3.2s 2.2s ease-in-out infinite; }
+.bob-late { animation-delay: 3.8s; }
+.eyes { transform-origin: center; animation: blink 4.6s 2.5s infinite; }
+.wave { transform-origin: 70% 8%; animation: wave 5s 2.4s ease-in-out infinite; }
+.bouquet { transform-origin: 50% 100%; animation: sway 2.8s ease-in-out infinite alternate; }
+.heart { transform-origin: center; animation: pop .6s 2.1s cubic-bezier(.3, 1.8, .5, 1) both, beat 2.4s 3s ease-in-out infinite; }
+.intro > * { animation: rise .6s ease both; }
+.intro > :nth-child(1) { animation-delay: 1.5s; }
+.intro > :nth-child(2) { animation-delay: 1.7s; }
+.intro > :nth-child(3) { animation-delay: 1.9s; }
+.intro > :nth-child(4) { animation-delay: 2.1s; }
+
+/* already seen: show everything in place */
+img#scene.settled,
+#scene.settled .arch, #scene.settled .bloom, #scene.settled .walk { animation: none; }
+#scene.settled .heart { animation: beat 2.4s ease-in-out infinite; }
+
+@keyframes grow { from { opacity: 0; transform: scale(.7); } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes from-left {
+  0% { opacity: 0; transform: translate(-90px, 0); }
+  20% { opacity: 1; transform: translate(-70px, -9px); }
+  40% { transform: translate(-48px, 0); }
+  60% { transform: translate(-28px, -8px); }
+  80% { transform: translate(-10px, 0); }
+  90% { transform: translate(-4px, -4px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes from-right {
+  0% { opacity: 0; transform: translate(90px, 0); }
+  20% { opacity: 1; transform: translate(70px, -9px); }
+  40% { transform: translate(48px, 0); }
+  60% { transform: translate(28px, -8px); }
+  80% { transform: translate(10px, 0); }
+  90% { transform: translate(4px, -4px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+@keyframes wave { 0%, 55%, 100% { transform: none; } 65%, 85% { transform: rotate(118deg); } 75% { transform: rotate(142deg); } }
+@keyframes beat { 0%, 60%, 100% { transform: none; } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+
+/* ---------- petals ---------- */
+
+.petals { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.petals i, i.burst {
+  position: absolute;
+  top: -20px;
+  width: var(--s);
+  height: calc(var(--s) * 1.35);
+  background: var(--c);
+  border-radius: 80% 0 70% 50%;
+  opacity: .8;
+  animation: fall var(--t) var(--d) linear infinite both;
+}
+i.burst { position: fixed; z-index: 4; pointer-events: none; top: 66%; left: 50%; animation: burst 1.4s var(--d) cubic-bezier(.1, .7, .4, 1) both; }
+@keyframes fall { to { transform: translate(var(--x), 108vh) rotate(var(--r)); } }
+@keyframes burst {
+  from { transform: none; opacity: 1; }
+  to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

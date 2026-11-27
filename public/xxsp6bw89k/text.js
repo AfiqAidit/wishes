@@ -1,0 +1,36 @@
+/*
+ * ============================================================
+ *  EDIT YOUR WORDS HERE. This is the only file you need.
+ * ============================================================
+ *  Keep the quotes "..." and the commas at the end of each line.
+ */
+window.WISH = {
+  // Full names, shown on the opening screen.
+  bride: { name: "Dang Aina", parent: "binti Jasmin" },
+  groom: { name: "Muhammad Afiq Hazwan", parent: "bin Azizan" },
+
+  // The wedding date shown on the pages. Use "" to hide it.
+  date: "28 . 11 . 2026",
+
+  /*
+   * >>> OPENING PICTURE <<<
+   * The picture file in this same folder. Use "" to show the drawn couple instead.
+   * Only publish a picture you made or have permission to use.
+   */
+  openingImage: "welcome.gif",
+
+  welcome: "A little wish for",
+  open: "Open",
+
+  greeting: "Dear Dang Aina & Afiq Hazwan,",
+  lines: [
+    "Congratulations on your wedding. I'm so happy for you both.",
+    "May Allah bless your marriage and fill your home with sakinah, mawaddah and rahmah.",
+    "May you be patient with each other, laugh often, and stay happy together always.",
+  ],
+  doa: "Barakallahu lakuma, wa baraka 'alaikuma, wa jama'a bainakuma fi khair.",
+  closing: "Happy wedding day!",
+  signoff: "Sincerely, your best friend",
+  me: "Aidit",
+  again: "Watch again",
+};
