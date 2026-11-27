@@ -8,7 +8,7 @@ Edit only [public/xxsp6bw89k/text.js](public/xxsp6bw89k/text.js): the names, the
 
 The opening picture is `welcome.gif` in the same folder. Set `openingImage: ""` to show the drawn couple instead. Only publish a picture you made or have permission to use.
 
-The song is `music.mp3` in the same folder. It starts on **Open** and repeats; set `music: ""` to turn it off. Only publish music you have permission to use.
+The song is `music.mp3` in the same folder. It starts on the main page (most phones wait for the first tap) and repeats; set `music: ""` to turn it off. Only publish music you have permission to use.
 
 ## Preview on this Mac
 

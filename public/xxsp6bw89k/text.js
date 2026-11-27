@@ -19,7 +19,7 @@ window.WISH = {
    */
   openingImage: "welcome.gif",
 
-  // The song file in this same folder. It starts on "Open" and repeats. Use "" for no music.
+  // The song file in this same folder. It starts on the main page and repeats. Use "" for no music.
   music: "music.mp3",
 
   welcome: "A little wish for",
