@@ -110,12 +110,6 @@
     if (wanted) play();
     else song.pause();
   });
-  // stay quiet while the page is in the background
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) song.pause();
-    else play();
-  });
-
   // Start on the main page. Most phones refuse sound until the visitor touches
   // the screen, so if that happens the first tap anywhere starts it.
   const taps = ["pointerup", "touchend", "click", "keydown"];
