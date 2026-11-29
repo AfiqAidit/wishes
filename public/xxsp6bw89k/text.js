@@ -28,7 +28,10 @@ window.WISH = {
   greeting: "Dear Dang Aina & Afiq Hazwan,",
   lines: [
     "Congratulations on your wedding. I'm so happy for you both.",
-    "28/11/2026 marks a new chapter in your lives together. As husband and wife, you will face many challenges and trials but with Allah's help, you will overcome them together.",
+    "From the bottom of my heart, I truly wish you both the best of the best. I'm proud of you for making it this far.",
+    "Especially you, Ling. From the start of our friendship, I always felt scared for your future love life. But seeing you now with Afiq, how he interacts with you, how respectful he is, and how happy you are with him, made all my worries disappear.",
+    "Looking back, Afiq must be the answer to all my worries and doa's, ibu's, and all your loved ones' prayers.",
+    "28/11/2026 marks a new chapter in your lives together. As husband and wife, you will face many challenges and trials, but with Allah's help, you will overcome them together.",
     "May Allah bless your marriage and fill your home with sakinah, mawaddah, and rahmah. Remember to be respectful and patient with each other.",
     "May you laugh often, stay happy together always, and reunite one day in Jannah.",
   ],
